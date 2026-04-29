@@ -82,7 +82,7 @@ class Settings(BaseSettings):
         description="Path to Google OAuth credentials file",
     )
     token_path: Path = Field(
-        default=Path("tmp/token_drive.json"),
+        default=CONFIG_DIR / "token_drive.json",
         description="Path to cached OAuth token",
     )
 
@@ -171,7 +171,7 @@ DEFAULT_CONFIG_TOML = """\
 
 [oauth]
 # credentials_path = ".client_secret.googleusercontent.com.json"
-# token_path = "tmp/token_drive.json"
+# token_path = "~/.config/gwt/token_drive.json"
 
 [export]
 # target_directory = "exports"

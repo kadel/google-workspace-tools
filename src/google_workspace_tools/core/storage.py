@@ -810,7 +810,7 @@ def get_credential_storage(
 
     elif storage_backend == "file":
         if token_path is None:
-            token_path = Path("tmp/token_drive.json")
+            token_path = Path.home() / ".config" / "gwt" / "token_drive.json"
         logger.debug(f"Using file-based credential storage at {token_path}")
         return FileCredentialStorage(token_path, credentials_path)
 

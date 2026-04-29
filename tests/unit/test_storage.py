@@ -422,7 +422,7 @@ class TestGetCredentialStorage:
         """Test default token path is used when not specified."""
         storage = get_credential_storage(storage_backend="file")
         assert isinstance(storage, FileCredentialStorage)
-        assert storage.token_path == Path("tmp/token_drive.json")
+        assert storage.token_path == Path.home() / ".config" / "gwt" / "token_drive.json"
 
     def test_keyring_import_error_fallback(self, tmp_path: Path):
         """Test fallback when keyring module not installed."""
